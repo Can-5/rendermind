@@ -1,0 +1,1074 @@
+{
+  "format": "rmsf",
+  "version": "1.0",
+  "name": "Red apple",
+  "frame_rate": {
+    "num": 30,
+    "den": 1
+  },
+  "duration": 600000,
+  "materials": {
+    "apple-skin": {
+      "color": [0.5, 0.012, 0.014],
+      "roughness": 0.27,
+      "pattern": {
+        "kind": "mottle",
+        "color": [0.62, 0.1, 0.02],
+        "size": 0.08,
+        "seed": 4
+      }
+    },
+    "stem": {
+      "color": [0.12, 0.06, 0.025],
+      "roughness": 0.8
+    },
+    "oak": {
+      "color": [0.4, 0.2, 0.085],
+      "roughness": 0.42,
+      "pattern": {
+        "kind": "wood",
+        "color": [0.19, 0.082, 0.032],
+        "size": 0.9,
+        "seed": 1
+      }
+    },
+    "floorboards": {
+      "color": [0.46, 0.31, 0.18],
+      "roughness": 0.38,
+      "pattern": {
+        "kind": "planks",
+        "color": [0.29, 0.17, 0.09],
+        "size": 1.6,
+        "seed": 2
+      }
+    },
+    "wall": {
+      "color": [0.8, 0.77, 0.72],
+      "roughness": 0.95
+    },
+    "white-paint": {
+      "color": [0.83, 0.83, 0.8],
+      "roughness": 0.45
+    },
+    "dark-metal": {
+      "color": [0.035, 0.035, 0.04],
+      "roughness": 0.4,
+      "metallic": 0.6
+    },
+    "sofa-fabric": {
+      "color": [0.055, 0.14, 0.15],
+      "roughness": 0.95
+    },
+    "leaf": {
+      "color": [0.045, 0.15, 0.035],
+      "roughness": 0.5
+    },
+    "picture": {
+      "color": [0.75, 0.66, 0.52],
+      "roughness": 0.9,
+      "pattern": {
+        "kind": "mottle",
+        "color": [0.1, 0.22, 0.3],
+        "size": 0.9,
+        "seed": 9
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "apple",
+      "transform": {
+        "translation": [0, 0.75, 0]
+      },
+      "content": {
+        "type": "shape",
+        "material": "apple-skin",
+        "shape": {
+          "kind": "lathe",
+          "smooth": true,
+          "outline": [
+            [0, 0.012],
+            [0.006, 0.008],
+            [0.014, 0.002],
+            [0.022, 0.0],
+            [0.03, 0.007],
+            [0.036, 0.02],
+            [0.0395, 0.034],
+            [0.04, 0.046],
+            [0.037, 0.058],
+            [0.03, 0.067],
+            [0.021, 0.071],
+            [0.012, 0.069],
+            [0.005, 0.063],
+            [0, 0.06]
+          ]
+        }
+      }
+    },
+    {
+      "id": "apple-stem",
+      "parent": "apple",
+      "content": {
+        "type": "shape",
+        "material": "stem",
+        "shape": {
+          "kind": "sweep",
+          "path": [
+            [0, 0.058, 0],
+            [0.001, 0.07, 0],
+            [0.003, 0.079, 0.001],
+            [0.007, 0.087, 0.002]
+          ],
+          "radius": 0.0012,
+          "end_radius": 0.0018
+        }
+      }
+    },
+    {
+      "id": "table-top",
+      "transform": {
+        "translation": [0, 0.71, 0]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [1.6, 0.04, 0.9],
+          "bevel": 0.006
+        },
+        "material": "oak"
+      }
+    },
+    {
+      "id": "table-leg-1",
+      "transform": {
+        "translation": [-0.72, 0, -0.37]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.06, 0.71, 0.06],
+          "bevel": 0.004
+        },
+        "material": "oak"
+      }
+    },
+    {
+      "id": "table-leg-2",
+      "transform": {
+        "translation": [0.72, 0, -0.37]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.06, 0.71, 0.06],
+          "bevel": 0.004
+        },
+        "material": "oak"
+      }
+    },
+    {
+      "id": "table-leg-3",
+      "transform": {
+        "translation": [-0.72, 0, 0.37]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.06, 0.71, 0.06],
+          "bevel": 0.004
+        },
+        "material": "oak"
+      }
+    },
+    {
+      "id": "table-leg-4",
+      "transform": {
+        "translation": [0.72, 0, 0.37]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.06, 0.71, 0.06],
+          "bevel": 0.004
+        },
+        "material": "oak"
+      }
+    },
+    {
+      "id": "floor",
+      "transform": {
+        "translation": [0, -0.3, 0]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [6.6, 0.3, 6.6],
+          "bevel": 0.0
+        },
+        "material": "floorboards"
+      }
+    },
+    {
+      "id": "ceiling",
+      "transform": {
+        "translation": [0, 2.7, 0]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [6.6, 0.3, 6.6],
+          "bevel": 0.0
+        },
+        "material": "wall"
+      }
+    },
+    {
+      "id": "wall-back",
+      "transform": {
+        "translation": [0, 0, -3.15]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [6.0, 2.7, 0.3],
+          "bevel": 0.0
+        },
+        "material": "wall"
+      }
+    },
+    {
+      "id": "wall-front",
+      "transform": {
+        "translation": [0, 0, 3.15]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [6.0, 2.7, 0.3],
+          "bevel": 0.0
+        },
+        "material": "wall"
+      }
+    },
+    {
+      "id": "wall-right",
+      "transform": {
+        "translation": [3.15, 0, 0]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.3, 2.7, 6.6],
+          "bevel": 0.0
+        },
+        "material": "wall"
+      }
+    },
+    {
+      "id": "wall-under-window",
+      "transform": {
+        "translation": [-3.15, 0, 0]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.3, 0.5, 6.6],
+          "bevel": 0.0
+        },
+        "material": "wall"
+      }
+    },
+    {
+      "id": "wall-over-window",
+      "transform": {
+        "translation": [-3.15, 2.4, 0]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.3, 0.3, 6.6],
+          "bevel": 0.0
+        },
+        "material": "wall"
+      }
+    },
+    {
+      "id": "wall-window-back",
+      "transform": {
+        "translation": [-3.15, 0.5, -2.45]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.3, 1.9, 1.7],
+          "bevel": 0.0
+        },
+        "material": "wall"
+      }
+    },
+    {
+      "id": "wall-window-front",
+      "transform": {
+        "translation": [-3.15, 0.5, 2.45]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.3, 1.9, 1.7],
+          "bevel": 0.0
+        },
+        "material": "wall"
+      }
+    },
+    {
+      "id": "window-bar",
+      "transform": {
+        "translation": [-3.2, 0.5, 0]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.05, 1.9, 0.05],
+          "bevel": 0.004
+        },
+        "material": "dark-metal"
+      }
+    },
+    {
+      "id": "window-sill",
+      "transform": {
+        "translation": [-3.08, 0.5, 0]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.36, 0.03, 3.2],
+          "bevel": 0.006
+        },
+        "material": "white-paint"
+      }
+    },
+    {
+      "id": "skirting-back",
+      "transform": {
+        "translation": [0, 0, -2.9925]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [6, 0.09, 0.015],
+          "bevel": 0.003
+        },
+        "material": "white-paint"
+      }
+    },
+    {
+      "id": "sofa-base",
+      "transform": {
+        "translation": [0.7, 0.1, -2.45]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [2.0, 0.28, 0.85],
+          "bevel": 0.04
+        },
+        "material": "sofa-fabric"
+      }
+    },
+    {
+      "id": "sofa-back",
+      "transform": {
+        "translation": [0.7, 0.3, -2.8]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [2.0, 0.55, 0.2],
+          "bevel": 0.07
+        },
+        "material": "sofa-fabric"
+      }
+    },
+    {
+      "id": "sofa-cushion-1",
+      "transform": {
+        "translation": [0.26, 0.37, -2.36]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.86, 0.16, 0.68],
+          "bevel": 0.06
+        },
+        "material": "sofa-fabric"
+      }
+    },
+    {
+      "id": "sofa-cushion-2",
+      "transform": {
+        "translation": [1.14, 0.37, -2.36]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.86, 0.16, 0.68],
+          "bevel": 0.06
+        },
+        "material": "sofa-fabric"
+      }
+    },
+    {
+      "id": "sofa-arm-1",
+      "transform": {
+        "translation": [-0.36, 0.1, -2.45]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.16, 0.52, 0.85],
+          "bevel": 0.06
+        },
+        "material": "sofa-fabric"
+      }
+    },
+    {
+      "id": "sofa-arm-2",
+      "transform": {
+        "translation": [1.76, 0.1, -2.45]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.16, 0.52, 0.85],
+          "bevel": 0.06
+        },
+        "material": "sofa-fabric"
+      }
+    },
+    {
+      "id": "picture-frame",
+      "transform": {
+        "translation": [0.7, 1.3, -2.985]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.95, 0.7, 0.03],
+          "bevel": 0.004
+        },
+        "material": "dark-metal"
+      }
+    },
+    {
+      "id": "picture",
+      "transform": {
+        "translation": [0.7, 1.34, -2.98]
+      },
+      "content": {
+        "type": "shape",
+        "shape": {
+          "kind": "box",
+          "size": [0.87, 0.62, 0.032],
+          "bevel": 0.0
+        },
+        "material": "picture"
+      }
+    },
+    {
+      "id": "plant-pot",
+      "transform": {
+        "translation": [-1.55, 0, -2.45]
+      },
+      "content": {
+        "type": "shape",
+        "material": "white-paint",
+        "shape": {
+          "kind": "lathe",
+          "outline": [
+            [0, 0],
+            [0.15, 0],
+            [0.19, 0.34],
+            [0.17, 0.34],
+            [0.165, 0.3],
+            [0, 0.3]
+          ]
+        }
+      }
+    },
+    {
+      "id": "plant-trunk",
+      "parent": "plant-pot",
+      "content": {
+        "type": "shape",
+        "material": "stem",
+        "shape": {
+          "kind": "sweep",
+          "path": [
+            [0, 0.28, 0],
+            [0.02, 0.7, 0.01],
+            [-0.01, 1.1, 0]
+          ],
+          "radius": 0.018,
+          "end_radius": 0.01
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-1",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.62, 0.0],
+        "rotation": [0, -0.0, 0, 1.0],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-1",
+      "parent": "plant-leaf-1",
+      "transform": {
+        "translation": [0.2108, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.204, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-2",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.654, 0.0],
+        "rotation": [0, -0.932032, 0, 0.362376],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-2",
+      "parent": "plant-leaf-2",
+      "transform": {
+        "translation": [0.2058, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1992, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-3",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.688, 0.0],
+        "rotation": [0, -0.675493, 0, -0.737367],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-3",
+      "parent": "plant-leaf-3",
+      "transform": {
+        "translation": [0.2009, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1944, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-4",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.722, 0.0],
+        "rotation": [0, 0.442467, 0, -0.896785],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-4",
+      "parent": "plant-leaf-4",
+      "transform": {
+        "translation": [0.1959, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1896, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-5",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.756, 0.0],
+        "rotation": [0, 0.996172, 0, 0.087419],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-5",
+      "parent": "plant-leaf-5",
+      "transform": {
+        "translation": [0.191, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1848, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-6",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.79, 0.0],
+        "rotation": [0, 0.279512, 0, 0.960142],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-6",
+      "parent": "plant-leaf-6",
+      "transform": {
+        "translation": [0.186, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.18, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-7",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.824, 0.0],
+        "rotation": [0, -0.793595, 0, 0.608447],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-7",
+      "parent": "plant-leaf-7",
+      "transform": {
+        "translation": [0.181, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1752, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-8",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.858, 0.0],
+        "rotation": [0, -0.854672, 0, -0.519169],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-8",
+      "parent": "plant-leaf-8",
+      "transform": {
+        "translation": [0.1761, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1704, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-9",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.892, 0.0],
+        "rotation": [0, 0.174169, 0, -0.984716],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-9",
+      "parent": "plant-leaf-9",
+      "transform": {
+        "translation": [0.1711, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1656, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-10",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.926, 0.0],
+        "rotation": [0, 0.980901, 0, -0.194506],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-10",
+      "parent": "plant-leaf-10",
+      "transform": {
+        "translation": [0.1662, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1608, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-11",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.96, 0.0],
+        "rotation": [0, 0.536742, 0, 0.843747],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-11",
+      "parent": "plant-leaf-11",
+      "transform": {
+        "translation": [0.1612, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.156, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-12",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 0.994, 0.0],
+        "rotation": [0, -0.591896, 0, 0.806014],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-12",
+      "parent": "plant-leaf-12",
+      "transform": {
+        "translation": [0.1562, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1512, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-13",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 1.028, 0.0],
+        "rotation": [0, -0.96572, 0, -0.259586],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-13",
+      "parent": "plant-leaf-13",
+      "transform": {
+        "translation": [0.1513, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1464, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-14",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 1.062, 0.0],
+        "rotation": [0, -0.108012, 0, -0.99415],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-14",
+      "parent": "plant-leaf-14",
+      "transform": {
+        "translation": [0.1463, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1416, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-15",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 1.096, 0.0],
+        "rotation": [0, 0.887438, 0, -0.460927],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-15",
+      "parent": "plant-leaf-15",
+      "transform": {
+        "translation": [0.1414, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.1368, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "plant-leaf-16",
+      "parent": "plant-trunk",
+      "transform": {
+        "translation": [0.0, 1.13, 0.0],
+        "rotation": [0, 0.751185, 0, 0.660091],
+        "scale": [1, 1, 1]
+      },
+      "content": {
+        "type": "group"
+      }
+    },
+    {
+      "id": "plant-blade-16",
+      "parent": "plant-leaf-16",
+      "transform": {
+        "translation": [0.1364, 0.07, 0],
+        "rotation": [0, 0, 0.159318, 0.987227],
+        "scale": [0.132, 0.012, 0.065]
+      },
+      "content": {
+        "type": "shape",
+        "material": "leaf",
+        "shape": {
+          "kind": "sphere",
+          "radius": 1.0
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "transform": {
+        "rotation": [-0.15355, -0.587977, -0.114892, 0.785815]
+      },
+      "content": {
+        "type": "sun",
+        "color": [1.0, 0.88, 0.72],
+        "lux": 60000
+      }
+    },
+    {
+      "id": "camera",
+      "transform": {
+        "translation": [0.55, 1.12, 1.45]
+      },
+      "content": {
+        "type": "camera",
+        "fov": 38,
+        "look_at": [0, 0.8, 0]
+      }
+    }
+  ],
+  "environment": {
+    "sky_color": [0.55, 0.72, 1.0],
+    "sky_nits": 9000,
+    "ev100": 12.3,
+    "tone_curve": "agx"
+  },
+  "tracks": [
+    {
+      "node": "camera",
+      "property": "translation",
+      "interpolation": "ease",
+      "keys": [
+        {
+          "time": 0,
+          "value": [0.55, 1.12, 1.45]
+        },
+        {
+          "time": 600000,
+          "value": [0.14, 0.88, 0.42]
+        }
+      ]
+    },
+    {
+      "node": "camera",
+      "property": "look_at",
+      "interpolation": "ease",
+      "keys": [
+        {
+          "time": 0,
+          "value": [0, 0.8, 0]
+        },
+        {
+          "time": 600000,
+          "value": [0, 0.786, 0]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "push-in",
+      "camera": "camera",
+      "start": 0,
+      "end": 600000
+    }
+  ]
+}
