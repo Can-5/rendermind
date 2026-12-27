@@ -1,6 +1,6 @@
 {
   "format": "rmsf",
-  "version": "1.0",
+  "version": "1.1",
   "name": "Red apple",
   "frame_rate": {
     "num": 30,
@@ -1069,6 +1069,25 @@
       "camera": "camera",
       "start": 0,
       "end": 600000
+    }
+  ],
+  "audio": [
+    {
+      "id": "room",
+      "start": 0,
+      "duration": 600000,
+      "seed": 2,
+      "layers": [
+        {
+          "kind": "hum",
+          "level": 0.4
+        },
+        {
+          "kind": "birds",
+          "level": 0.45,
+          "distance": 0.55
+        }
+      ]
     }
   ]
 }

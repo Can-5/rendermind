@@ -1,0 +1,18 @@
+[package]
+name = "sound"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+rmsf.workspace = true
+
+[[example]]
+name = "train"
+path = "examples/train/main.rs"

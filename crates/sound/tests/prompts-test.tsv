@@ -1,0 +1,44 @@
+Create a cinematic scene of a red sports car driving through a rainy futuristic city	engine rain	traffic
+gentle drizzle falling on leaves	rain:level<0.45	wind
+bardaktan boşanırcasına yağan yağmur	rain:level>0.6
+pencereye vuran yağmur damlaları	rain
+thunder rolling somewhere far off	thunder:distance>0.5	rain
+gök gürlüyor ve şimşek çakıyor	thunder	rain
+a cold breeze in the mountains	wind	birds
+kışın dağda uğuldayan sert rüzgar	wind:level>0.6
+the ocean on a calm evening	sea	wind crickets
+denizin kıyıya vuran dalgaları	sea	wind
+logs burning in the fireplace	fire	hum
+kamp ateşinin çıtırtısı ve cırcır böcekleri	fire crickets
+a robin chirping in the garden	birds	wind
+uzaktan gelen kuş sesleri	birds:distance>0.5
+crickets on a warm summer night	crickets	wind
+he runs across the wooden floor	footsteps:pace>0.6
+karda yürüyen birinin adımları	footsteps	wind
+topuklu ayakkabı sesi yaklaşıyor	footsteps
+an old truck engine idling slowly	engine:pace<0.45	traffic
+motosiklet hızla geçiyor	engine:pace>0.55	traffic whoosh
+cars passing on the highway	traffic	engine
+otoyolda geçen arabalar	traffic	engine
+a crowded market with many voices	crowd	footsteps music
+stadyumda bağıran seyirciler	crowd
+duvar saatinin tik takları	clock	hum
+the grandfather clock ticks slowly	clock:pace<0.45	hum
+temple bell rings once	bell
+uzaktaki kilisenin çanı çalıyor	bell:distance>0.5
+loud banging on the front door	knock:level>0.6
+kapıya hafifçe vuruldu	knock:level<0.45
+sword swing whoosh	whoosh
+hızlı bir geçiş efekti	whoosh
+soft ambient music with a faint wind	music wind:level<0.45
+gerilim dolu bir film müziği	music
+river flowing next to a village	stream	birds
+küçük bir şelale	stream
+air conditioner humming in an empty office	hum
+sessiz bir odanın uğultusu	hum
+no rain, only birds	birds
+rüzgarsız bir günde deniz	sea
+a blue vase on a white shelf	
+mavi vazo ve üç kitap	
+loud rain and quiet footsteps	rain:level>0.6 footsteps:level<0.45
+yakında bir motor sesi, uzakta gök gürültüsü	engine:distance<0.4 thunder:distance>0.5

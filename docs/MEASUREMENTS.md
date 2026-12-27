@@ -76,3 +76,18 @@ Qwen2.5-Coder 7B Q4_K_M on llama.cpp b13735, output forced to a JSON schema, 4 p
 It also stood the vase on the floor and not on the shelf, so relations need checking too. This is a coding model that happened to be installed, and the sample is small: enough to reject model-written coordinates, not to choose the final model.
 
 llama.cpp with Vulkan: 29.5 MB to download, 75 MB unpacked.
+
+## Sound model
+
+345,872 parameters, 337 KB. 6,000 steps of 256 generated sentences took 56 s on 8 threads of the test machine. A text counts as fully right when all its sounds are found, none is added, and every stated strength, pace and distance is on the right side.
+
+| Hand-written texts | Role | Fully right | Sounds found | Sounds added | Strength, pace, distance |
+| --- | --- | --- | --- | --- | --- |
+| `prompts-dev` | Used while building | 34 of 34 | 36 of 36 | 0 | 12 of 12 |
+| `prompts-test` | Looked at during training | 43 of 44 | 47 of 47 | 0 | 16 of 17 |
+| `prompts-hard` | First run 17 of 30, then the training data was widened | 28 of 30 | 15 of 15 | 2 | 2 of 2 |
+| `prompts-final` | **Written before the last training, measured once** | **23 of 32** | **16 of 17** | **5** | **2 of 6** |
+
+Only the last row says what to expect from new texts. Three of its four missed limits were within 0.03 of the limit. All lists were written by the same author, so real users will find more gaps.
+
+All 18 sounds were checked by tests (repeatable, no clipping, no offset, louder with strength, duller and quieter with distance) and by looking at their spectrograms. **Nobody has compared them with real recordings in a listening test.**

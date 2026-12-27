@@ -45,6 +45,8 @@ fn problems_are_found_and_named() {
         ("track apple.lookat: only cameras", |v| v["tracks"][1]["node"] = json!("apple")),
         ("material oak: roughness is 3", |v| v["materials"]["oak"]["roughness"] = json!(3)),
         ("environment: ev100 is 99", |v| v["environment"]["ev100"] = json!(99)),
+        ("audio a: ends after the scene", |v| v["audio"] = json!([{"id": "a", "start": 1, "duration": 600000, "layers": [{"kind": "rain"}]}])),
+        ("audio a: level of rain is 2", |v| v["audio"] = json!([{"id": "a", "start": 0, "duration": 600000, "layers": [{"kind": "rain", "level": 2}]}])),
         ("asset a: file must be", |v| v["assets"] = json!({"a": {"file": "../../etc/passwd", "source": "", "license": ""}})),
     ];
     for (want, change) in cases {
@@ -67,7 +69,7 @@ fn unknown_fields_and_other_files_are_refused() {
 
 #[test]
 fn versions() {
-    for (version, ok) in [("1.0", true), ("1.99", false), ("2.0", false)] {
+    for (version, ok) in [("1.0", true), ("1.1", true), ("1.99", false), ("2.0", false)] {
         let mut v = apple();
         v["version"] = json!(version);
         v["something_new"] = if ok { v["something_new"].take() } else { json!(1) };

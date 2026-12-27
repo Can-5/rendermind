@@ -4,7 +4,7 @@ Open-source core of a tool that will turn a written prompt into an editable 3D s
 
 ![A red apple on a wooden table in a sunny room, last frame of the example video](docs/media/apple.jpg)
 
-**What works today (0.1):** you describe a scene in a readable JSON format, RMSF, and one command renders it to video. No Blender, no editor, no Python.
+**What works today (0.2):** you describe a scene in a readable JSON format, RMSF, and one command renders it to video, with sound. A small built-in model makes the sound from a sentence in Turkish or English. No Blender, no editor, no Python.
 
 **What does not exist yet:** writing the scene from a prompt, the desktop application, rigged characters, photorealistic path tracing. See the [roadmap](docs/ROADMAP.md).
 
@@ -37,6 +37,20 @@ It needs a graphics card with Vulkan and `ffmpeg`. With `gamescope` installed, r
 | `photoreal` | not available: needs our own path tracer | - |
 
 The output can be `.mp4`, `.webm` or a folder of PNG images.
+
+## Sound
+
+```
+./rendermind sound "heavy rain and distant thunder" -o storm.wav --seconds 20
+./rendermind sound "sahilde yavaş ayak sesleri" -o beach.wav
+./rendermind sound "a ticking clock" --into my-scene
+```
+
+A neural network with 346,000 parameters (337 KB, trained for this project on made-up sentences) reads the text and chooses among 18 sounds, each with strength, pace and distance. A synthesiser written in Rust plays them. No recordings are used, everything runs on the processor, and 20 seconds of a storm take about a second. `--seed` gives another version of the same sound.
+
+It knows rain, thunder, wind, sea, stream, fire, birds, crickets, footsteps, engine, traffic, crowd, clock, bell, knock, whoosh, hum and music (soft chords only).
+
+**Limits.** This is not a large generative audio model. It cannot make speech, songs or any other sound, such as a dog, and sounds are recognisable rather than lifelike. On 32 new sentences it got 23 fully right; it finds the sounds well but is weak at pace and distance. It prints what it understood, and in a project you can correct the numbers under `audio`. [Details](docs/MEASUREMENTS.md#sound-model).
 
 ## The scene format
 

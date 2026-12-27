@@ -1,0 +1,34 @@
+light rain on a tin roof	rain:level<0.4
+heavy rain with distant thunder	rain:level>0.6 thunder:distance>0.5
+şiddetli yağmur ve uzakta gök gürültüsü	rain:level>0.6 thunder:distance>0.5
+hafif bir rüzgar esiyor	wind:level<0.4
+strong wind howling through the trees	wind:level>0.6
+waves crashing on the beach	sea	wind
+sahilde dalga sesleri ve martılar	sea	birds wind
+a campfire crackling at night	fire	crickets
+şöminede yanan odun	fire
+birds singing in the forest	birds	wind
+sabah ormanda kuş cıvıltıları	birds	wind
+fast footsteps in a corridor	footsteps:pace>0.6
+koridorda yavaş ayak sesleri	footsteps:pace<0.4
+a sports car engine revving	engine
+spor araba motoru	engine
+busy city street	traffic	crowd footsteps
+şehir trafiği	traffic
+people talking in a cafe	crowd	music
+kalabalık bir restoran	crowd	music
+old clock ticking in a quiet room	clock	hum
+church bells ringing far away	bell:distance>0.5
+kapı üç kez çalınıyor	knock
+someone knocks on the door	knock
+a quick whoosh	whoosh:pace>0.6
+calm piano music	music:level<0.5
+arka planda sakin müzik	music
+a small stream running over stones	stream
+dere kenarında cırcır böcekleri	stream crickets	birds
+rain without thunder	rain
+yağmur var ama rüzgar yok	rain
+a red apple on a wooden table	
+ahşap masada kırmızı elma	
+spaceship interior hum	hum
+thunderstorm at sea	thunder sea	rain wind

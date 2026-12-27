@@ -6,8 +6,8 @@ mod temp;
 mod worker;
 
 use std::fmt;
-use std::fs;
-use std::io;
+use std::fs::{self, File};
+use std::io::{self, BufWriter};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -95,10 +95,18 @@ pub fn render(request: &Request, mut progress: impl FnMut(Progress)) -> Result<R
     let temp = TempFolder::new()?;
     let compiled = request.engine.compile(request.project, request.quality, temp.path())?;
     let codec = find_encoder(format)?;
+    let audio = match sound::mix(&request.project.scene) {
+        Some(sound) => {
+            let file = temp.path().join("audio.wav");
+            sound::write_wav(&mut BufWriter::new(File::create(&file)?), &sound)?;
+            Some(file)
+        }
+        None => None,
+    };
     let mut attempt = 1;
     loop {
         progress(Progress::Starting { attempt });
-        let mut encoder = Encoder::start(codec, format, &compiled, request.project.scene.frame_rate, request.output, temp.path())?;
+        let mut encoder = Encoder::start(codec, format, &compiled, request.project.scene.frame_rate, audio.as_deref(), request.output, temp.path())?;
         let result = Worker::start(request.engine.command(&compiled)?, request.display, temp.path()).and_then(|mut worker| {
             worker.connect(&compiled, request.cancel)?;
             let mut blender = Blender::new(&compiled);

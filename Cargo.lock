@@ -142,7 +142,7 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
 name = "cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clap",
  "ctrlc",
@@ -150,6 +150,7 @@ dependencies = [
  "render",
  "rmsf",
  "serde_json",
+ "sound",
 ]
 
 [[package]]
@@ -233,7 +234,7 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "engine"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "geometry",
  "rmsf",
@@ -274,7 +275,7 @@ dependencies = [
 
 [[package]]
 name = "geometry"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "png",
  "rmsf",
@@ -449,18 +450,19 @@ dependencies = [
 
 [[package]]
 name = "render"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "engine",
  "getrandom",
  "rmsf",
  "rustix",
  "serde_json",
+ "sound",
 ]
 
 [[package]]
 name = "rmsf"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "schemars",
  "serde",
@@ -585,6 +587,13 @@ checksum = "fe0bb60b4d32f2b470fe03345e9595395ea33f6ae1e41d2b2d83a8d7efe03fab"
 dependencies = [
  "adler32furious",
  "crc32fast",
+]
+
+[[package]]
+name = "sound"
+version = "0.2.0"
+dependencies = [
+ "rmsf",
 ]
 
 [[package]]

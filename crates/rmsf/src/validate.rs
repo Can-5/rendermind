@@ -68,6 +68,7 @@ pub fn validate(scene: &Scene) -> Vec<Issue> {
     c.range(e.ev100, -10.0, 24.0, "environment", "ev100");
     nodes(scene, &mut c);
     tracks(scene, &mut c);
+    audio(scene, &mut c);
     c.0
 }
 
@@ -215,6 +216,23 @@ fn tracks(scene: &Scene, c: &mut Check) {
                 Property::Scale => scale(&k.value, &at, c),
                 Property::Rotation => c.need(unit(&k.value), &at, "rotation must be a unit quaternion"),
                 Property::Fov => c.range(k.value[0], 1.0, 170.0, &at, "fov"),
+            }
+        }
+    }
+}
+
+fn audio(scene: &Scene, c: &mut Check) {
+    let mut seen = HashSet::new();
+    for a in &scene.audio {
+        let at = format!("audio {}", a.id);
+        c.need(seen.insert(&a.id), &at, "id is used twice");
+        c.need(a.duration >= TICKS_PER_SECOND / 10, &at, "is shorter than a tenth of a second");
+        c.need(a.start.checked_add(a.duration).is_some_and(|end| end <= scene.duration), &at, "ends after the scene");
+        c.range(a.gain_db, -60.0, 12.0, &at, "gain_db");
+        c.need((1..=32).contains(&a.layers.len()), &at, "needs 1 to 32 layers");
+        for l in &a.layers {
+            for (v, what) in [(l.level, "level"), (l.pace, "pace"), (l.distance, "distance")] {
+                c.range(v, 0.0, 1.0, &at, &format!("{what} of {}", l.kind.name()));
             }
         }
     }

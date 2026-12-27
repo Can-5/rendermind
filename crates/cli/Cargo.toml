@@ -17,6 +17,7 @@ engine.workspace = true
 render.workspace = true
 rmsf.workspace = true
 serde_json.workspace = true
+sound.workspace = true
 
 [[bin]]
 name = "rendermind"

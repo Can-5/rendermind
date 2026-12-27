@@ -2,6 +2,8 @@
 
 **Phase 1 is done on Linux** (0.1.0, 27 December 2026). Tasks 1 to 7 are implemented and tested, except comparing player output with stored reference images (task 5). Tasks 8 to 10 are open.
 
+**Sound came early** (0.2.0, same day): 18 synthesised sounds chosen by a small model. Open: more kinds, better reading of pace and distance, sounds that follow objects and shots.
+
 Phases end when their check passes, not on a date. Effort is not estimated in weeks, because team size is unknown.
 
 | Phase | Result | Done when |
@@ -9,7 +11,7 @@ Phases end when their check passes, not on a date. Effort is not estimated in we
 | 1. Scene to video | RMSF, Godot adapter, worker, CLI | A hand-written RMSF of the apple scene renders to MP4 on Linux with one command |
 | 2. Prompt to video | Planner, solver, geometry, CC0 library, shot rules | **The acceptance prompt works end to end**, and at least 24 of 30 test prompts give a valid scene with correct placement |
 | 3. Desktop product | Tauri app: prompt, preview, scene editing, queue, export | Someone who has not seen it makes, edits and exports a video unaided. Windows and Linux installers |
-| 4. Wider range | Characters and rigged motion, weather, multi-shot films, sound, macOS, remote worker | The sports car prompt from the brief gives an acceptable 10 s video |
+| 4. Wider range | Characters and rigged motion, weather, multi-shot films, sound that follows the action, macOS, remote worker | The sports car prompt from the brief gives an acceptable 10 s video |
 | 5. RenderMind Engine | Offline path tracer behind the same adapter | The same RMSF renders in both, and Photoreal is available |
 | 6. Own models, web and mobile | Fine-tuned planner, remote clients | A tuned model beats the prompted one on the test prompts |
 

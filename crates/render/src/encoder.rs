@@ -84,7 +84,7 @@ pub(crate) struct Encoder {
 }
 
 impl Encoder {
-    pub fn start(codec: Codec, format: Format, compiled: &Compiled, rate: FrameRate, output: &Path, temp: &Path) -> Result<Self, RenderError> {
+    pub fn start(codec: Codec, format: Format, compiled: &Compiled, rate: FrameRate, audio: Option<&Path>, output: &Path, temp: &Path) -> Result<Self, RenderError> {
         let name = output.file_name().ok_or_else(|| RenderError::Encoder("the output has no file name".into()))?.to_string_lossy();
         let partial = output.with_file_name(match format {
             Format::Images => format!("{name}.partial"),
@@ -94,13 +94,21 @@ impl Encoder {
         let log = temp.join("ffmpeg.log");
         let mut c = Command::new("ffmpeg");
         c.args(["-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", &format!("{}x{}", compiled.width, compiled.height)]);
-        c.args(["-r", &format!("{}/{}", rate.num, rate.den), "-i", "-", "-c:v", codec.name]).args(codec.options);
+        c.args(["-r", &format!("{}/{}", rate.num, rate.den), "-i", "-"]);
+        if let (Some(audio), Format::Mp4 | Format::WebM) = (audio, format) {
+            let codec = if format == Format::Mp4 { "aac" } else { "libopus" };
+            c.arg("-i").arg(audio).args(["-map", "0:v", "-map", "1:a", "-c:a", codec, "-b:a", "192k"]);
+        }
+        c.args(["-c:v", codec.name]).args(codec.options);
         if codec.by_bitrate {
             let fps = u64::from(rate.num) / u64::from(rate.den).max(1);
             c.args(["-b:v", &(u64::from(compiled.width) * u64::from(compiled.height) * fps / 4).to_string()]);
         }
         if format == Format::Images {
             fs::create_dir_all(&partial)?;
+            if let Some(audio) = audio {
+                fs::copy(audio, partial.join("audio.wav"))?;
+            }
             c.args(["-pix_fmt", "rgb24", "-start_number", "0"]).arg(partial.join("%06d.png"));
         } else {
             c.args(["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"]);

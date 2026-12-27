@@ -1,0 +1,32 @@
+a lion roaring	
+aslan kükremesi	
+kırılan tabak	
+an explosion in the desert	
+the baby laughs in her cradle	
+fermuar sesi	
+a phone vibrating on the desk		hum
+a chainsaw cutting a tree		engine wind
+kapı gıcırtısı	
+bir at koşuyor		footsteps
+camels walking in the desert	footsteps	wind
+yaz akşamı balkonda, uzaktan müzik geliyor	music:distance>0.5	crickets
+the pub is full of laughing guests	crowd	music
+eski bir traktör tarlada çalışıyor	engine	birds wind
+fırtınadan sonra sessizlik		rain thunder wind
+a harbour with ships and seagulls	birds	sea engine
+kar üstünde yavaşça yürüyor	footsteps:pace<0.45	wind
+violent storm on the open ocean	sea	rain thunder wind
+the river is frozen and silent		stream wind
+rainbow over green fields	
+çocuk parkı, kuş sesleri ve uzak trafik	birds traffic:distance>0.5	crowd
+bongo drums and flute	music	
+a waterfall deep in the jungle	stream	birds crickets
+okul zili çalıyor	bell	crowd
+sabah ezanından önce sessiz sokak		traffic
+three hard knocks, then silence	knock:level>0.6	
+a slow heartbeat	
+tren rayların üstünde ilerliyor		engine traffic
+fan running in a small bedroom	hum	
+hafif esintili bir sahil, dalgalar yavaş	sea:pace<0.45 wind:level<0.45	
+soğuk çay ve limonlu kurabiye	
+engine off, only the clock is ticking	clock	

@@ -76,11 +76,19 @@ fn images_become_a_video() {
     assert_eq!(f.files(), ["a.mp4"]);
     let probe =
         Command::new("ffprobe").args(["-v", "error", "-show_entries", "stream=nb_frames,color_space,color_primaries,color_transfer", "-of", "csv=p=0"]).arg(&out).output().unwrap();
-    assert_eq!(String::from_utf8(probe.stdout).unwrap().trim(), "bt709,bt709,bt709,10");
+    assert_eq!(String::from_utf8(probe.stdout).unwrap().lines().next().unwrap(), "bt709,bt709,bt709,10");
+    let probe = Command::new("ffprobe")
+        .args(["-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name,channels,sample_rate", "-of", "csv=p=0"])
+        .arg(&out)
+        .output()
+        .unwrap();
+    assert_eq!(String::from_utf8(probe.stdout).unwrap().trim(), "aac,48000,2");
     // PNG images go to a folder, which must be new.
     let images = f.0.join("images");
     run(&send, &images, None).0.unwrap();
-    assert_eq!(fs::read_dir(&images).unwrap().count(), 10);
+    // Ten images and the sound of the scene.
+    assert_eq!(fs::read_dir(&images).unwrap().count(), 11);
+    assert!(images.join("audio.wav").is_file());
     assert!(matches!(run(&send, &images, None).0, Err(RenderError::OutputExists(_))));
 }
 

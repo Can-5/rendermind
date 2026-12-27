@@ -30,6 +30,9 @@ pub struct Scene {
     pub tracks: Vec<Track>,
     /// In order, without gaps, covering the whole duration.
     pub shots: Vec<Shot>,
+    /// Since 1.1.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioClip>,
     /// Hints for one engine, by engine name. A scene must stay correct without them.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub extensions: BTreeMap<String, serde_json::Value>,
@@ -296,4 +299,92 @@ pub struct Shot {
     pub camera: String,
     pub start: Ticks,
     pub end: Ticks,
+}
+
+/// Synthesised sound. Holds the recipe and not the recording, so it stays small and can be edited.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct AudioClip {
+    pub id: String,
+    pub start: Ticks,
+    pub duration: Ticks,
+    #[serde(default)]
+    pub gain_db: f32,
+    /// The same number gives the same sound.
+    #[serde(default)]
+    pub seed: u32,
+    pub layers: Vec<SoundLayer>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SoundLayer {
+    pub kind: SoundKind,
+    /// From faint (0) to strong (1).
+    #[serde(default = "half")]
+    pub level: f32,
+    /// From slow or rare (0) to fast or frequent (1).
+    #[serde(default = "half")]
+    pub pace: f32,
+    /// From close (0) to far away (1).
+    #[serde(default = "near")]
+    pub distance: f32,
+}
+
+fn half() -> f32 {
+    0.5
+}
+
+fn near() -> f32 {
+    0.3
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum SoundKind {
+    Rain,
+    Thunder,
+    Wind,
+    Sea,
+    Stream,
+    Fire,
+    Birds,
+    Crickets,
+    Footsteps,
+    Engine,
+    Traffic,
+    Crowd,
+    Clock,
+    Bell,
+    Knock,
+    Whoosh,
+    Hum,
+    Music,
+}
+
+impl SoundKind {
+    pub const ALL: [Self; 18] = [
+        Self::Rain,
+        Self::Thunder,
+        Self::Wind,
+        Self::Sea,
+        Self::Stream,
+        Self::Fire,
+        Self::Birds,
+        Self::Crickets,
+        Self::Footsteps,
+        Self::Engine,
+        Self::Traffic,
+        Self::Crowd,
+        Self::Clock,
+        Self::Bell,
+        Self::Knock,
+        Self::Whoosh,
+        Self::Hum,
+        Self::Music,
+    ];
+
+    pub fn name(self) -> String {
+        format!("{self:?}").to_lowercase()
+    }
 }

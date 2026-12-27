@@ -11,7 +11,7 @@ use crate::validate::{Issue, validate};
 
 pub const SCENE_FILE: &str = "scene.rmsf.json";
 /// The newest version this build reads and the one it writes.
-pub(crate) const VERSION: (u32, u32) = (1, 0);
+pub(crate) const VERSION: (u32, u32) = (1, 1);
 const MAX_SCENE_BYTES: u64 = 64 << 20;
 const MAX_ASSET_BYTES: u64 = 1 << 30;
 

@@ -1,6 +1,6 @@
 # Decisions
 
-All dated 2026-12-27. Status "proposed" until the project owner agrees.
+All dated 2026-12-27. 1 to 10 were approved by the project owner that day. 11 and 12 were made while building the sound model.
 
 | # | Decision | Rejected | Reason |
 | --- | --- | --- | --- |
@@ -14,6 +14,8 @@ All dated 2026-12-27. Status "proposed" until the project owner agrees.
 | 8 | Sculta not linked, optional at most | Sculta crate as the geometry core | GPL-3.0-or-later, and a project less than a month old |
 | 9 | Own path tracer first, no second real-time engine | Full engine | Supplies what Godot lacks, with less work |
 | 10 | Tauri 2 + TypeScript | Electron, egui | An existing local Tauri application packs to 4.5 MB. egui would need its own text and accessibility work |
+| 11 | Own small network and a synthesiser for sound | Stable Audio Open, AudioGen, MusicGen, a library of recordings | The large models need gigabytes and mostly Python, and their weights have terms that limit commercial use. Ours is 337 KB, runs in about a second and has no licence question. The price is 18 sounds and less realism |
+| 12 | RMSF stores sound as layers and a seed | The text, or a WAV file | Editable, small, and independent of later models |
 
 ## Dependencies for phase 1
 
@@ -22,5 +24,7 @@ All dated 2026-12-27. Status "proposed" until the project owner agrees.
 | serde, serde_json | Read and write RMSF | MIT or Apache-2.0 | None worth the hand-written parsing |
 | schemars | One source for the types and the schema the model must follow | MIT | A hand-kept schema, which drifts |
 | sha2 | Asset names | MIT or Apache-2.0 | None |
+
+The sound crate adds no dependency.
 
 The GLB writer for built-in shapes is small enough to write ourselves. `gltf` 1.4.1 is used for reading only; its last release was in 2024. Binary size per crate is to be recorded when task 1 is built.
